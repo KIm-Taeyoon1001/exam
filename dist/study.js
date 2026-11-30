@@ -4,12 +4,15 @@ import {socialCards} from './data.js'
 const KEY='exam-study-training-v1'
 const DAY=86400000
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
-let saved={cards:{},results:[]}
-try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+let saved={cards:{},results:[],gamification:{xp:0,streak:0,lastStudyDate:null,dailyXP:{},awards:{}}}
+try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')};saved.gamification={xp:0,streak:0,lastStudyDate:null,dailyXP:{},awards:{},...(saved.gamification||{})}}catch{}
 const state={subject:'social',mode:'learn',type:'all',index:0,revealed:false,choice:null,session:null}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
+const localDateKey=(date=new Date())=>{const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
+export function getGamificationStats(){const today=localDateKey(),g=saved.gamification;return {xp:g.xp||0,level:Math.floor((g.xp||0)/100)+1,streak:g.streak||0,dailyXP:g.dailyXP?.[today]||0}}
+export function awardXP(amount,key){const today=localDateKey(),g=saved.gamification,awardKey=today+':'+key;if(g.awards[awardKey])return;g.awards[awardKey]=true;g.xp=(g.xp||0)+amount;g.dailyXP[today]=(g.dailyXP[today]||0)+amount;if(g.lastStudyDate!==today){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);g.streak=g.lastStudyDate===localDateKey(yesterday)?(g.streak||0)+1:1;g.lastStudyDate=today}const cutoff=new Date();cutoff.setDate(cutoff.getDate()-8);const cutoffKey=localDateKey(cutoff);for(const key of Object.keys(g.dailyXP))if(key<cutoffKey)delete g.dailyXP[key];for(const key of Object.keys(g.awards))if(key.slice(0,10)<cutoffKey)delete g.awards[key];persist()}
 const items=id=>[...(id==='social'?socialCards.map(card=>({id:`social-card-${card.id}`,q:card.q,a:card.a,source:`정리 ${card.source}`})):[]),...(packs[id]?.drills||[]).map(([q,a],index)=>({id:`${id}-drill-${index}`,q,a,source:'과목별 학습지'}))]
-const record=(item,correct)=>{const old=saved.cards[item.id]||{streak:0};const streak=correct?Math.min((old.streak||0)+1,6):0;const delays=[0,1,3,7,14,30,60];saved.cards[item.id]={streak,due:Date.now()+(correct?delays[streak]*DAY:0),wrong:(old.wrong||0)+(correct?0:1),last:Date.now()};persist()}
+const record=(item,correct)=>{const old=saved.cards[item.id]||{streak:0};const streak=correct?Math.min((old.streak||0)+1,6):0;const delays=[0,1,3,7,14,30,60];saved.cards[item.id]={streak,due:Date.now()+(correct?delays[streak]*DAY:0),wrong:(old.wrong||0)+(correct?0:1),last:Date.now()};awardXP(correct?8:3,item.id);persist()}
 const dueList=id=>items(id).filter(item=>!(saved.cards[item.id]?.streak)||saved.cards[item.id].due<=Date.now())
 const typeOf=item=>{const q=item.q;if(/구하라|계산|넓이|부피|전류|전기용량|최대|최소|극대|극소|값은/.test(q))return 'calculation';if(/비교|차이|구분|각각|공통/.test(q))return 'comparison';if(/적용|사례|이유|왜|조건|어떤 방향|영향|원인/.test(q))return 'application';return 'concept'}
 const typeName={all:'전체',concept:'개념',comparison:'비교',application:'적용',calculation:'계산'}
