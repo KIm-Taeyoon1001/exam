@@ -7,3 +7,32 @@ body{background:#f3f5f1;color:#172521}.shell{max-width:1180px}.top{padding:5px 2
 
 /* Clear subject stages */
 .top-goal{font-size:12px;font-weight:800;color:#286546;background:#e5f2e8;padding:8px 12px;border-radius:99px}.hero h1{font-size:clamp(33px,4.4vw,49px)}.hero-steps{font-size:28px!important;letter-spacing:-.05em!important;white-space:nowrap}.subject-heading{display:flex;justify-content:space-between;align-items:start;gap:20px;padding:5px 2px 20px}.subject-heading .eyebrow{color:#33895f}.subject-heading h2{font-size:32px;margin:8px 0 6px}.subject-heading p{margin:0;color:#64796a;font-size:14px;line-height:1.6}.subject-pill{font-size:11px;background:#eaf4eb;color:#2d6845;padding:9px 11px;border-radius:8px;max-width:190px;line-height:1.45}.learning-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;border-bottom:1px solid #e1e9df;padding-bottom:14px}.learning-tabs button{display:flex;flex-direction:column;align-items:start;gap:7px;text-align:left;min-width:0;background:#f4f8f3;border:1px solid transparent;color:#4e6555;border-radius:10px;padding:12px 10px;font-size:12px;font-weight:800;cursor:pointer}.learning-tabs button small{font-size:10px;color:#789383}.learning-tabs button.active{background:#dff2e4;border-color:#a8d5b5;color:#17583a}.learning-tabs button.active small{color:#258454}.learning-content{padding:23px 2px 4px}.section-intro{margin-bottom:24px}.section-intro .eyebrow{color:#3a8960}.section-intro h3{font-size:25px;letter-spacing:-.04em;margin:8px 0}.section-intro p{font-size:14px;color:#687c6d;line-height:1.6;margin:0}.concept-status{display:flex;justify-content:space-between;font-size:12px;color:#668071}.concept-status strong{color:#285c3d}.concept-card{display:grid;grid-template-columns:60px 1fr;gap:18px;background:#f3f9f3;border:1px solid #d5e6d6;border-radius:17px;padding:23px;margin:20px 0 15px;min-height:175px}.concept-number{font-size:31px;color:#8bb898;font-weight:900;letter-spacing:-.07em}.concept-body p{font-size:18px;color:#203d2b;line-height:1.75;margin:18px 0 0;font-weight:600}.concept-controls{display:flex;flex-wrap:wrap;gap:8px}.concept-list{margin-top:28px;border-top:1px solid #e2eae1;padding-top:15px}.concept-list h4{margin:4px 0 12px;font-size:15px}.concept-list button{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #e6ede5;border-radius:10px;background:#fff;padding:10px 12px;margin:6px 0;cursor:pointer}.concept-list button.active{background:#eff8ef;border-color:#a8d8b6}.concept-list button span{flex:none;color:#35815a;font-size:12px;font-weight:900}.concept-list button strong{font-size:13px;color:#355340;font-weight:600;line-height:1.4}.learning-content>.study{border-top:0;margin-top:0;padding-top:0}.learning-content>.study .study-heading .section-title{display:none}.learning-content>.study .study-heading .tag{display:none}.study-filters{margin-top:20px}.study-result details{margin:15px 0}.study-result li{margin:10px 0;line-height:1.6}@media(max-width:720px){.subject-heading{flex-direction:column;gap:9px}.subject-pill{max-width:none}.learning-tabs{display:flex;overflow:auto;scrollbar-width:thin}.learning-tabs button{flex:0 0 115px}.concept-card{grid-template-columns:35px 1fr;gap:10px;padding:17px}.concept-number{font-size:24px}.concept-body p{font-size:16px}.concept-controls .button{flex:1 1 42%;font-size:12px;padding:10px}.learning-content{padding-top:20px}}
+
+/* Daily quests, XP and progression */
+.daily-dashboard{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:12px;margin:-8px 0 25px}
+.daily-main,.daily-stat{background:#fff;border:1px solid #dce7dc;border-radius:16px;padding:17px 19px;box-shadow:0 3px 16px #10291b05}
+.daily-heading{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.daily-heading .eyebrow{color:#39845b;font-size:10px}
+.daily-heading strong{font-size:14px;color:#254533}
+.daily-progress-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px}
+.daily-progress-label b{font-size:23px;letter-spacing:-.04em;color:#205b3c}
+.daily-progress-label b small{font-size:12px;color:#789080}
+.daily-progress-label>span{font-size:11px;color:#5e7766}
+.daily-track{height:9px;background:#e8efe7;border-radius:20px;overflow:hidden;margin-top:9px}
+.daily-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#65b77b,#b4dc67);transition:width .25s ease}
+.daily-main>p{font-size:11px;color:#78877b;margin:9px 0 0}
+.daily-stat{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.daily-stat span{font-size:11px;color:#738578}
+.daily-stat strong{font-size:25px;color:#235c3c;letter-spacing:-.04em}
+.daily-stat small{font-size:10px;color:#849187}
+.daily-stat.streak strong{color:#b76b37}
+.study-question{box-shadow:0 5px 22px #183b2208}
+.study-question h4{font-size:21px;letter-spacing:-.025em}
+.study-choices button{min-height:48px;transition:background .15s,border-color .15s,transform .15s}
+.study-choices button:active{transform:scale(.99)}
+.study-choices button:disabled{cursor:default;opacity:1}
+.study-result{border:1px solid #d5e8d7}
+.concept-card{box-shadow:0 6px 22px #173d3208}
+.learning-tabs button{transition:background .15s,border-color .15s}
+.learning-tabs button:hover{border-color:#c3ddc7}
+@media(max-width:720px){.daily-dashboard{grid-template-columns:1fr 1fr;gap:8px;margin:-4px 0 18px}.daily-main{grid-column:1/-1}.daily-stat{padding:13px 15px}.daily-stat strong{font-size:22px}.daily-progress-label{align-items:start;flex-direction:column;gap:3px}}
