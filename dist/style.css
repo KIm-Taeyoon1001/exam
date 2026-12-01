@@ -118,3 +118,43 @@ body{background:var(--ex-bg);color:var(--ex-ink);font-family:Inter,-apple-system
 @media(max-width:760px){
  .shell{padding:13px 12px 50px}.hero{padding:24px 21px;border-radius:17px}.hero h1{font-size:30px}.layout{display:block}.subject-nav{position:static;margin-bottom:12px;padding:12px}.subject-nav nav{display:flex;gap:5px;overflow:auto}.subject-nav button{white-space:nowrap;width:auto;flex:none}.panel{padding:17px}.subject-heading h2{font-size:25px}.learning-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.learning-tabs button:last-child{grid-column:span 2}.learning-content{padding-top:19px}.study-sets{grid-template-columns:repeat(2,minmax(0,1fr))}.study-question{padding:18px}.study-question h4{font-size:19px}
 }
+
+
+/* Dedicated flashcard learning screen — inspired by tactile vocabulary apps */
+.focus-study{min-height:100vh;background:#f4f6fa;color:#182338;padding:0 22px 60px}
+.focus-top{height:68px;max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e9f0}
+.focus-back{border:0;background:transparent;color:#53617a;font:inherit;font-size:13px;font-weight:750;cursor:pointer;padding:10px 0}
+.focus-brand{font-weight:900;letter-spacing:-.06em;font-size:19px}.focus-brand span{color:#356df3}
+.focus-set-label{font-size:12px;color:#6f7c92;font-weight:750}
+.focus-progress-wrap{max-width:760px;margin:26px auto 0}
+.focus-progress-copy{display:flex;justify-content:space-between;color:#78859a;font-size:12px;margin-bottom:9px}
+.focus-progress-copy strong{color:#356df3}
+.focus-progress{height:6px;background:#e6eaf1;border-radius:99px;overflow:hidden}.focus-progress i{display:block;height:100%;background:#356df3;border-radius:99px;transition:width .2s}
+.focus-main{max-width:760px;margin:0 auto}
+.focus-heading{text-align:center;margin:34px 0 25px}.focus-kicker{font-size:10px;letter-spacing:.15em;font-weight:900;color:#356df3}
+.focus-heading h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.05em;margin:9px 0}.focus-heading p{color:#7b879a;font-size:13px;margin:0}
+.flashcard-stage{background:#fff;border:1px solid #e4e9f1;border-radius:22px;overflow:hidden;box-shadow:0 14px 42px #233a660d;padding:18px}
+.flashcard-top{display:flex;align-items:center;justify-content:space-between;color:#8a95a7;font-size:11px;padding:0 2px 14px}
+.flashcard-face{width:100%;min-height:340px;border:0;border-radius:16px;background:#fff;color:#19253b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 30px;cursor:pointer;gap:19px}
+.flashcard-face.is-revealed{background:#39ad58;color:white}
+.flashcard-overline{font-size:10px;font-weight:900;letter-spacing:.18em;color:#9aa5b7}
+.flashcard-face.is-revealed .flashcard-overline,.flashcard-face.is-revealed .flashcard-hint{color:#e6ffeb}
+.flashcard-face strong{font-size:clamp(22px,4vw,31px);line-height:1.65;white-space:pre-wrap;max-width:600px}
+.flashcard-hint{font-size:12px;color:#a0aabc}
+.flashcard-actions{display:flex;justify-content:center;gap:9px;padding:17px 0 5px}
+.flashcard-actions .button{min-width:150px;min-height:48px}
+.flashcard-reveal{min-width:210px}
+.flashcard-navigation{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0f5;margin-top:17px;padding-top:14px}
+.flashcard-navigation button{border:0;background:transparent;color:#536b91;font:inherit;font-size:12px;font-weight:750;cursor:pointer;padding:8px}
+.flashcard-navigation button:disabled{color:#c5ccd7;cursor:not-allowed}
+.flashcard-navigation span{font-size:11px;color:#98a2b2}
+.flashcard-detail{background:#f5f8fc;border-radius:10px;padding:13px;margin-top:13px;color:#52627a;font-size:13px}
+.flashcard-detail summary{cursor:pointer;font-weight:800}
+.flashcard-detail p{line-height:1.7}
+.focus-set-picker{margin-top:27px}.focus-set-picker>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.focus-set-picker strong{font-size:14px}.focus-set-picker span{font-size:11px;color:#8a95a7}
+.focus-set-list{display:flex;gap:8px;overflow:auto;padding:12px 0}
+.focus-set-list button{flex:0 0 auto;border:1px solid #e1e7f0;background:white;color:#69768b;border-radius:9px;padding:10px 15px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.focus-set-list button.active{background:#edf3ff;color:#356df3;border-color:#a9c1ff}
+.focus-empty{text-align:center;background:white;border:1px solid #e4e9f1;border-radius:18px;padding:55px 20px}
+.focus-empty p{color:#7b879a;font-size:13px}
+@media(max-width:600px){.focus-study{padding:0 13px 38px}.focus-top{height:58px}.focus-heading{margin:27px 0 20px}.flashcard-stage{padding:12px;border-radius:17px}.flashcard-face{min-height:330px;padding:28px 20px}.flashcard-actions .button{min-width:0;flex:1}.focus-set-picker>div:first-child{display:block}.focus-set-picker span{display:block;margin-top:4px}}
