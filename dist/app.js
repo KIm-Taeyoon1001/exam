@@ -5,7 +5,7 @@ import {unitMap,unitFor} from './study-units.js'
 import {englishView,bindEnglish} from './english.js'
 import {worksheetView,bindWorksheet} from './worksheets.js'
 import {studyView,studyFocusView,bindStudy,setStudyMode,setStudyUnit,studyStats} from './study.js'
-import {mockExamView,bindMockExam} from './mock-exams.js'
+import {mockExamView,bindMockExam,resetMockExam} from './mock-exams.js'
 
 const app=document.querySelector('#app')
 const KEY='exam-study-progress-v1'
@@ -28,7 +28,7 @@ function conceptView(subject){
 function materialsView(subject){return `<section class="learning-content"><div class="section-intro"><span class="eyebrow">STUDY MATERIALS</span><h3>학습지와 시험 범위</h3><p>문제를 풀고 원본 자료와 대조하면서 빠진 내용을 확인하세요.</p></div><div class="button-row"><a class="button" href="/pdf.html?subject=${subject.id}">원본 수업자료 PDF 보기 ↗</a></div><div class="range"><strong>공식 시험 범위</strong><br>${esc(subject.range)}</div><h4>공부 순서</h4><ul class="tasks">${subject.tasks.map((task,i)=>`<li><input type="checkbox" id="task-${i}" data-task="${subject.id}:${i}" ${saved.tasks[`${subject.id}:${i}`]?'checked':''}><label for="task-${i}">${esc(task)}</label></li>`).join('')}</ul><h4>확인된 자료</h4><p class="muted">${esc(subject.sources)}</p>${worksheetView(subject.id)}<div class="button-row"><a class="button secondary" href="/guide.html" target="_blank">전체 정리 인쇄·PDF 저장</a></div><p class="note warning">교과서 전체 파일에는 시험 범위 밖의 쪽도 포함됩니다. 지정된 쪽과 학교 자료를 대조해 확인하세요.</p></section>`}
 function render(){
  if(studyPage){app.innerHTML=studyFocusView(subjectId,tab);bind();return}
- if(mockExamPage){app.innerHTML=`<main class="focus-study"><header class="focus-top"><button class="focus-back" data-mock-back>← 과목으로</button><div class="focus-brand">EXAM <span>MOCK EXAM</span></div><span class="focus-set-label">${esc(subjects.find(x=>x.id===subjectId)?.name||'')}</span></header><section class="focus-main">${mockExamView(subjectId)}</section></main>`;bindMockExam(render);app.querySelector('[data-mock-back]').onclick=()=>{mockExamPage=false;screen='subject';render()};return}
+ if(mockExamPage){app.innerHTML=`<main class="focus-study"><header class="focus-top"><button class="focus-back" data-mock-back>← 과목으로</button><div class="focus-brand">EXAM <span>MOCK EXAM</span></div><span class="focus-set-label">${esc(subjects.find(x=>x.id===subjectId)?.name||'')}</span></header><section class="focus-main">${mockExamView(subjectId)}</section></main>`;bindMockExam(render);app.querySelector('[data-mock-back]').onclick=()=>{resetMockExam();mockExamPage=false;screen='subject';render()};return}
  if(englishPage){app.innerHTML=`<main class="focus-study"><header class="focus-top"><button class="focus-back" data-back-subject>← 과목으로</button><div class="focus-brand">EXAM <span>STUDY</span></div><span class="focus-set-label">공통영어2 · 본문 학습</span></header><section class="focus-main english-focus">${englishView()}</section></main>`;bindEnglish(render);app.querySelector('[data-back-subject]').onclick=()=>{englishPage=false;render()};return}
  const subject=subjects.find(item=>item.id===subjectId)||subjects[0];
  if(screen==='subjects'){
