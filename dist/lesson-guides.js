@@ -1,4 +1,5 @@
 import {depthGuides} from './concept-depth.js'
+import {earthFullGuides} from './earth-full.js'
 // Original explanations written for this app from the supplied study range.
 // Every guide names the source to check; image-heavy sheets still need visual review.
 const rows={
@@ -130,4 +131,4 @@ research:[
  ['전자기 유도와 교류','자기선속이 변하면 유도기전력이 생긴다.','코일과 자기장 배치, R-L-C 회로의 주파수 응답, 다이오드의 정류를 각각 회로 그림에 적용한다. 공식 8개 항목과 PPT 목차가 같은지 교사 공지를 확인한다.','자속 변화 → 유도기전력','다이오드는 어느 방향의 전류를 주로 통과시키는가?','한 방향','전류의 자기 작용·전자기 PPT']
 ]
 }
-export const guides=Object.fromEntries(Object.entries(rows).map(([id,list])=>[id,[...(depthGuides[id]||[]),...list.map(([title,basic,explain,remember,question,answer,source],index)=>({id:`${id}-guide-${index}`,title,basic,explain,remember,question,answer,source}))]]))
+export const guides=Object.fromEntries(Object.entries(rows).map(([id,list])=>[id,[...(depthGuides[id]||[]),...(id==='earth'?earthFullGuides:[]),...list.map(([title,basic,explain,remember,question,answer,source],index)=>({id:`${id}-guide-${index}`,title,basic,explain,remember,question,answer,source}))]]))
