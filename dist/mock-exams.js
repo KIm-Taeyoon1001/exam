@@ -38,3 +38,5 @@ export function bindMockExam(render){
  document.querySelector('[data-mock-next]')?.addEventListener('click',()=>{if(state.index===9){state.finished=true}else state.index++;render()})
  document.querySelector('[data-mock-home]')?.addEventListener('click',()=>{state.started=false;state.finished=false;state.index=0;state.answers=[];render()})
 }
+
+export function resetMockExam(){state.started=false;state.index=0;state.answers=[];state.finished=false;}
