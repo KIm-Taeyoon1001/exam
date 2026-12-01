@@ -23,7 +23,7 @@ function examItems(id,set){
  const selected=Array.from({length:10},(_,i)=>ordered[(set*10+i)%ordered.length])
  return selected.map((item,i)=>{
   const seen=new Set([normalized(item.a)]),distractors=[]
-  for(const candidate of shuffled(unique.filter(x=>normalized(x.q)!==normalized(item.q)),hash(item.id+'-'+set+'-'+i)){
+  for(const candidate of shuffled(unique.filter(x=>normalized(x.q)!==normalized(item.q)),hash(item.id+'-'+set+'-'+i))){
    const key=normalized(candidate.a)
    if(seen.has(key))continue
    seen.add(key);distractors.push(candidate)
