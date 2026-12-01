@@ -158,3 +158,29 @@ body{background:var(--ex-bg);color:var(--ex-ink);font-family:Inter,-apple-system
 .focus-empty{text-align:center;background:white;border:1px solid #e4e9f1;border-radius:18px;padding:55px 20px}
 .focus-empty p{color:#7b879a;font-size:13px}
 @media(max-width:600px){.focus-study{padding:0 13px 38px}.focus-top{height:58px}.focus-heading{margin:27px 0 20px}.flashcard-stage{padding:12px;border-radius:17px}.flashcard-face{min-height:330px;padding:28px 20px}.flashcard-actions .button{min-width:0;flex:1}.focus-set-picker>div:first-child{display:block}.focus-set-picker span{display:block;margin-top:4px}}
+
+/* EXAM subject-first library and focused category navigation */
+.subject-home,.subject-detail-page{max-width:1120px}
+.subject-library,.unit-library,.mode-library{background:#fff;border:1px solid #e5eaf3;border-radius:18px;padding:25px;margin:18px 0}
+.library-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.library-heading h2{font-size:24px;margin:5px 0 0;letter-spacing:-.04em}
+.library-heading>span{font-size:12px;color:#8490a4}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.subject-tile{position:relative;min-height:116px;text-align:left;border:1px solid #e4eaf3;background:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:#1b2943;transition:.15s}
+.subject-tile:hover,.chapter-tile:hover,.mode-tile:hover{border-color:#9eb8ff;background:#f8faff;transform:translateY(-1px)}
+.subject-tile-number{font-size:10px;color:#356df3;font-weight:900;letter-spacing:.12em}
+.subject-tile strong{font-size:17px}.subject-tile small{font-size:11px;color:#8490a4}
+.subject-tile-arrow{position:absolute;right:17px;top:17px;color:#356df3;font-size:20px}
+.subject-banner{background:linear-gradient(115deg,#2458d9,#5685f6);border-radius:20px;padding:28px 32px;color:#fff;margin:12px 0 18px}
+.subject-banner .eyebrow{color:#dce7ff}.subject-banner h1{font-size:34px;margin:8px 0}.subject-banner p{color:#e4ecff;max-width:680px;line-height:1.65}
+.subject-banner-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;color:#e7eeff;font-size:12px}.subject-banner-stats b{color:white;margin-left:5px}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chapter-tile{border:1px solid #e3e9f2;border-radius:12px;background:#fff;padding:15px;text-align:left;display:grid;gap:7px;cursor:pointer;color:#24334e}
+.chapter-tile.active{border-color:#8eacff;background:#edf3ff}.chapter-tile strong{font-size:14px}.chapter-tile small{font-size:11px;color:#8793a8}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode-tile{border:1px solid #e3e9f2;border-radius:14px;background:#fff;min-height:148px;padding:17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;color:#24334e;transition:.15s}
+.mode-tile>span{font-size:10px;color:#356df3;font-weight:900;letter-spacing:.12em}.mode-tile strong{font-size:17px}.mode-tile small{font-size:12px;color:#78869d;line-height:1.5}.mode-tile b{font-size:12px;color:#356df3;margin-top:auto}
+.mode-tile-special{background:#f2fbf7;border-color:#cfe9dc}
+.subject-detail-page .top{display:flex;align-items:center;gap:20px}.subject-detail-page .top .focus-back{margin-right:auto}
+.english-focus{padding-top:20px}.english-custom-list{margin:16px 0;padding:14px;background:#f5f7fc;border-radius:12px}.english-custom-list>div{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.english-custom-list button{border:1px solid #dce4f1;border-radius:9px;background:#fff;padding:9px 12px;color:#53627b;cursor:pointer}.english-custom-list button.active{background:#edf3ff;border-color:#9eb8ff;color:#356df3}.english-title-input{width:100%;padding:12px;border:1px solid #dce4f1;border-radius:10px;font:inherit;margin:5px 0 12px}
+@media(max-width:650px){.subject-library,.unit-library,.mode-library{padding:17px}.subject-grid,.chapter-grid,.mode-grid{grid-template-columns:1fr}.subject-tile{min-height:100px}.subject-banner{padding:22px}.subject-banner h1{font-size:29px}.library-heading{align-items:flex-start;flex-direction:column;gap:4px}.subject-banner-stats{gap:10px}}
