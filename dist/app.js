@@ -43,6 +43,7 @@ function bind(){
  app.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{setStudyUnit(subjectId,button.dataset.unit);app.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('active',x===button))});
  app.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{tab=button.dataset.mode;if(tab==='english'){englishPage=true;render();return}if(tab==='memorize'){setStudyMode('learn',subjectId);studyPage=true;render();return}if(tab==='practice'){setStudyMode('quiz',subjectId);studyPage=true;render();return}if(tab==='test'){setStudyMode('test',subjectId);studyPage=true;render();return}if(tab==='concept'){conceptIndex=0;conceptHidden=false;renderConceptPage();return}if(tab==='materials'){renderMaterialsPage();return}});
  if(['memorize','practice','test'].includes(tab))bindStudy(render,()=>{studyPage=true;render()});
+ app.querySelectorAll('[data-study-back]').forEach(button=>button.onclick=()=>{studyPage=false;screen='subject';render()});
 }
 function renderConceptPage(){
  const subject=subjects.find(x=>x.id===subjectId);
