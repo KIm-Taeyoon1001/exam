@@ -1,6 +1,6 @@
 # 시험공부 플래너
 
-ClassMate와 별개의 Cloudflare Worker 정적 PWA입니다. GitHub 저장소의 `main`을 Workers Builds에 연결하고 저장소 루트에서 `npx wrangler deploy`를 실행합니다. Worker 이름은 `wrangler.jsonc`의 `exam-study-pwa`와와 같아야 합니다.
+ClassMate와 별개의 Cloudflare Worker 정적 PWA입니다. GitHub 저장소의 `main`을 Workers Builds에 연결하고 저장소 루트에서 `npx wrangler deploy`를 실행합니다. Worker 이름은 `wrangler.jsonc`의 `exam`과 같아야 합니다.
 
 ## 공부 흐름
 
