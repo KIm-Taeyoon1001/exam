@@ -5,13 +5,14 @@ import {unitMap,unitFor} from './study-units.js'
 import {englishView,bindEnglish} from './english.js'
 import {worksheetView,bindWorksheet} from './worksheets.js'
 import {studyView,studyFocusView,bindStudy,setStudyMode,setStudyUnit,studyStats} from './study.js'
+import {mockExamView,bindMockExam} from './mock-exams.js'
 
 const app=document.querySelector('#app')
 const KEY='exam-study-progress-v1'
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
 let saved={tasks:{},concepts:{}}
 try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-let subjectId='social',tab='memorize',conceptIndex=0,conceptHidden=false,studyPage=false,screen='subjects',englishPage=false
+let subjectId='social',tab='memorize',conceptIndex=0,conceptHidden=false,studyPage=false,screen='subjects',englishPage=false,mockExamPage=false
 const tabs=[['concept','개념 익히기','01'],['memorize','학습 세트','02'],['practice','유형별 문제','03'],['test','실전 테스트','04'],['materials','학습지·자료','05']]
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
 const guideUnit=(subject,guide)=>unitFor(subject,{q:`${guide.title} ${guide.question}`,source:guide.source})
@@ -27,6 +28,7 @@ function conceptView(subject){
 function materialsView(subject){return `<section class="learning-content"><div class="section-intro"><span class="eyebrow">STUDY MATERIALS</span><h3>학습지와 시험 범위</h3><p>문제를 풀고 원본 자료와 대조하면서 빠진 내용을 확인하세요.</p></div><div class="button-row"><a class="button" href="/pdf.html?subject=${subject.id}">원본 수업자료 PDF 보기 ↗</a></div><div class="range"><strong>공식 시험 범위</strong><br>${esc(subject.range)}</div><h4>공부 순서</h4><ul class="tasks">${subject.tasks.map((task,i)=>`<li><input type="checkbox" id="task-${i}" data-task="${subject.id}:${i}" ${saved.tasks[`${subject.id}:${i}`]?'checked':''}><label for="task-${i}">${esc(task)}</label></li>`).join('')}</ul><h4>확인된 자료</h4><p class="muted">${esc(subject.sources)}</p>${worksheetView(subject.id)}<div class="button-row"><a class="button secondary" href="/guide.html" target="_blank">전체 정리 인쇄·PDF 저장</a></div><p class="note warning">교과서 전체 파일에는 시험 범위 밖의 쪽도 포함됩니다. 지정된 쪽과 학교 자료를 대조해 확인하세요.</p></section>`}
 function render(){
  if(studyPage){app.innerHTML=studyFocusView(subjectId,tab);bind();return}
+ if(mockExamPage){app.innerHTML=`<main class="focus-study"><header class="focus-top"><button class="focus-back" data-mock-back>← 과목으로</button><div class="focus-brand">EXAM <span>MOCK EXAM</span></div><span class="focus-set-label">${esc(subjects.find(x=>x.id===subjectId)?.name||'')}</span></header><section class="focus-main">${mockExamView(subjectId)}</section></main>`;bindMockExam(render);app.querySelector('[data-mock-back]').onclick=()=>{mockExamPage=false;screen='subject';render()};return}
  if(englishPage){app.innerHTML=`<main class="focus-study"><header class="focus-top"><button class="focus-back" data-back-subject>← 과목으로</button><div class="focus-brand">EXAM <span>STUDY</span></div><span class="focus-set-label">공통영어2 · 본문 학습</span></header><section class="focus-main english-focus">${englishView()}</section></main>`;bindEnglish(render);app.querySelector('[data-back-subject]').onclick=()=>{englishPage=false;render()};return}
  const subject=subjects.find(item=>item.id===subjectId)||subjects[0];
  if(screen==='subjects'){
@@ -38,10 +40,10 @@ function render(){
  bind();
 }
 function bind(){
- app.querySelectorAll('[data-subject]').forEach(button=>button.onclick=()=>{subjectId=button.dataset.subject;screen='subject';tab='memorize';conceptIndex=0;conceptHidden=false;studyPage=false;englishPage=false;render()});
+ app.querySelectorAll('[data-subject]').forEach(button=>button.onclick=()=>{subjectId=button.dataset.subject;screen='subject';tab='memorize';conceptIndex=0;conceptHidden=false;studyPage=false;englishPage=false;mockExamPage=false;render()});
  app.querySelectorAll('[data-back-subject]').forEach(button=>button.onclick=()=>{screen='subjects';englishPage=false;studyPage=false;render()});
  app.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{setStudyUnit(subjectId,button.dataset.unit);app.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('active',x===button))});
- app.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{tab=button.dataset.mode;if(tab==='english'){englishPage=true;render();return}if(tab==='memorize'){setStudyMode('learn',subjectId);studyPage=true;render();return}if(tab==='practice'){setStudyMode('quiz',subjectId);studyPage=true;render();return}if(tab==='test'){setStudyMode('test',subjectId);studyPage=true;render();return}if(tab==='concept'){conceptIndex=0;conceptHidden=false;renderConceptPage();return}if(tab==='materials'){renderMaterialsPage();return}});
+ app.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{tab=button.dataset.mode;if(tab==='english'){englishPage=true;render();return}if(tab==='memorize'){setStudyMode('learn',subjectId);studyPage=true;render();return}if(tab==='practice'){setStudyMode('quiz',subjectId);studyPage=true;render();return}if(tab==='test'){mockExamPage=true;render();return}if(tab==='concept'){conceptIndex=0;conceptHidden=false;renderConceptPage();return}if(tab==='materials'){renderMaterialsPage();return}});
  if(['memorize','practice','test'].includes(tab))bindStudy(render,()=>{studyPage=true;render()});
  app.querySelectorAll('[data-study-back]').forEach(button=>button.onclick=()=>{studyPage=false;screen='subject';render()});
 }
