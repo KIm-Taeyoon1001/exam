@@ -21,6 +21,7 @@ const baseItems=id=>[...(guides[id]||[]).map(guide=>({id:guide.id,q:guide.questi
 const items=id=>id==='__wrong'?SUBJECT_IDS.flatMap(sid=>baseItems(sid).filter(isWeak).map(item=>({...item,source:`${subjectName(sid)} · ${item.source}`}))):baseItems(id)
 export const wrongStats=id=>baseItems(id).filter(isWeak).length
 export const mockExamPool=id=>baseItems(id)
+export const recordAnswer=(item,correct)=>record(item,correct)
 const record=(item,correct)=>{const old=saved.cards[item.id]||{streak:0};const streak=correct?Math.min((old.streak||0)+1,6):0;const delays=[0,1,3,7,14,30,60];saved.cards[item.id]={...old,streak,due:Date.now()+(correct?delays[streak]*DAY:0),wrong:(old.wrong||0)+(correct?0:1),last:Date.now()};persist()}
 const dueList=id=>items(id).filter(item=>saved.cards[item.id]?.last&&saved.cards[item.id].due<=Date.now())
 export const studyStats=id=>{const pool=items(id);return {total:pool.length,newCount:pool.filter(item=>!saved.cards[item.id]?.last).length,due:dueList(id).length,mastered:pool.filter(item=>(saved.cards[item.id]?.streak||0)>=3).length}}

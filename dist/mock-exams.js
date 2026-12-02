@@ -1,4 +1,4 @@
-import {mockExamPool} from './study.js'
+import {mockExamPool,recordAnswer} from './study.js'
 
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
 const labels={korean:'공통국어2',algebra:'대수',calculus:'미적분Ⅱ',english:'공통영어2',social:'통합사회2',biology:'생명과학',earth:'지구과학',physics:'전자기와 양자',chemistry:'화학반응의 세계',research:'과학과제연구'}
@@ -52,7 +52,7 @@ export function bindMockExam(render){
  document.querySelector('[data-mock-start]')?.addEventListener('click',()=>{state.started=true;state.index=0;state.answers=[];state.finished=false;render()})
  document.querySelectorAll('[data-mock-answer]').forEach(b=>b.onclick=()=>{state.answers[state.index]=Number(b.dataset.mockAnswer);render()})
  document.querySelector('[data-mock-prev]')?.addEventListener('click',()=>{state.index=Math.max(0,state.index-1);render()})
- document.querySelector('[data-mock-next]')?.addEventListener('click',()=>{if(state.index===9){if(state.answers.filter(x=>x!==undefined).length<10)return;state.finished=true}else state.index++;render()})
+ document.querySelector('[data-mock-next]')?.addEventListener('click',()=>{if(state.index===9){if(state.answers.filter(x=>x!==undefined).length<10)return;state.finished=true;current(state.subject).forEach((q,i)=>recordAnswer(q,state.answers[i]===q.correct))}else state.index++;render()})
  document.querySelector('[data-mock-home]')?.addEventListener('click',()=>{state.started=false;state.finished=false;state.index=0;state.answers=[];render()})
 }
 
