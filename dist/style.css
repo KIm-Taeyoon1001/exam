@@ -211,3 +211,39 @@ body{background:var(--ex-bg);color:var(--ex-ink);font-family:Inter,-apple-system
 .english-fulltext{max-height:360px;overflow:auto;border:1px solid #e3e9f2;border-radius:12px;padding:12px 14px;background:#fff;line-height:1.7}.english-fulltext p{margin:4px 0}.english-fulltext b{color:#356df3;margin-right:6px;font-size:12px}.english-fulltext p.known{color:#9aa4b5}
 .note.success{color:#13845d}
 @media(max-width:720px){.plan-hero{padding:20px}.plan-ring{width:80px;height:80px}.plan-ring strong{font-size:22px}.plan-task small{display:none}.plan-task .button{flex:none}}
+/* UI polish 2026-12-02 */
+.eyebrow,.section-intro .eyebrow,.subject-heading .eyebrow{color:#356df3}
+.hero .eyebrow,.plan-hero .eyebrow{color:#dce7ff}
+.study-result .eyebrow{color:#356df3}
+.mock-exam .eyebrow,[class*="mock"] .eyebrow{color:#356df3}
+.study-sets button strong,.concept-list button span,.concept-status strong,.study-count strong{color:#2457d6}
+.study-sets button.active strong{color:#2457d6}
+.concept-unit-grid button.active,.concept-list button.active{border-color:#356df3!important;background:#f1f5ff!important}
+.concept-body h4{color:#17233b}
+.guide-steps ol{list-style:none;padding-left:0;margin:8px 0 0}.guide-steps li{margin:6px 0}
+.guide-example p,.guide-mistake p{font-size:16px!important;font-weight:600!important;line-height:1.7!important}
+.guide-block small,.guide-steps small,.guide-example small,.guide-mistake small,.guide-memory small,.guide-recall small{color:#356df3}
+.guide-memory{border-left-color:#356df3!important;background:#f1f5ff!important}.guide-memory strong{color:#1d3f9a!important}
+.study-result{background:#f1f5ff}.study-result p{color:#4b5b78}
+.progress i,.focus-progress i{background:#356df3}
+/* home tiles */
+.subject-tile{position:relative}.subject-tile small em{font-style:normal;color:#d0542f;font-weight:800}
+.tile-bar{display:block;height:5px;border-radius:9px;background:#eef2fa;overflow:hidden;margin-top:12px;width:100%}.tile-bar i{display:block;height:100%;background:#356df3;border-radius:9px}
+.hero-side>strong.hero-steps small{font-size:20px}
+/* subject page */
+.mode-tile.recommended{border-color:#356df3;background:#f4f7ff;box-shadow:0 6px 18px #356df314}.mode-tile.recommended::after{content:'지금 추천';position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:#fff;background:#356df3;border-radius:99px;padding:4px 9px}.mode-tile{position:relative}
+.subject-banner-stats{flex-wrap:wrap;row-gap:6px}
+/* practice options */
+.study-options{margin:18px 0;border:1px solid #e3e9f2;border-radius:14px;background:#fff;padding:12px 16px}.study-options summary{cursor:pointer;font-weight:800;font-size:14px;color:#24334e;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.study-options summary small{font-weight:600;color:#738099;font-size:12px}
+.practice-focus .study{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:720px){
+ .chapter-grid{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}.chapter-grid::-webkit-scrollbar{display:none}.chapter-tile{flex:0 0 auto;min-height:0!important;padding:10px 14px!important;border-radius:99px!important}.chapter-tile small{display:none}
+ .mode-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.mode-tile{min-height:118px!important;padding:13px!important}.mode-tile small{font-size:11px}.mode-tile strong{font-size:15px}.mode-tile.recommended::after{top:10px;right:10px;font-size:10px;padding:3px 7px}
+ .subject-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}.subject-tile{padding:13px!important;min-height:0!important}.subject-tile strong{font-size:15px}.subject-tile small{font-size:11px}.subject-tile-arrow{display:none}
+ .hero-side{display:none}
+}
+.concept-card h4,.concept-body h4,.guide-card h4{color:#17233b!important}
+.concept-unit-grid button strong,.concept-unit-grid button small{color:#24334e!important}.concept-unit-grid button small{color:#738099!important}
+.guide-steps{background:#f6f8fc!important}.guide-example{background:#f1f5ff!important}
+.concept-card{background:#fff!important;border-color:#e3e9f2!important}
+.concept-number{color:#a9bff7!important}
